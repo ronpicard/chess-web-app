@@ -228,6 +228,20 @@ test('lose, review the game, and try again from the mistake', async ({ page }) =
   expect(await savedMoves(page)).toEqual(['f2f3', 'e7e5'])
 })
 
+for (const width of [290, 367, 700, 1127]) {
+  test(`embedded at ${width}px, the top right corner stays clear`, async ({ page, baseURL }) => {
+    await page.goto('./')
+    await page.setContent(`<iframe src="${baseURL}" style="width:${width}px;height:640px;border:0"></iframe>`)
+    const frame = page.locator('iframe')
+    const edge = (await frame.boundingBox())!.x + width
+    for (const name of ['New game', 'Settings']) {
+      const box = (await page.frameLocator('iframe').getByRole('button', { name }).boundingBox())!
+      expect(box.x + box.width).toBeLessThanOrEqual(edge - 104)
+      expect(box.x).toBeGreaterThanOrEqual(0)
+    }
+  })
+}
+
 test('resigning takes two presses', async ({ page }) => {
   await openGame(page, { moves: 'e2e4 e7e5' })
   await page.getByRole('button', { name: 'Resign' }).click()

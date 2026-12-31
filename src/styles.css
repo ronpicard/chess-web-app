@@ -303,6 +303,24 @@ main {
   }
 }
 
+/* Embedded in another page: keep clear of that page's button in the corner. */
+.framed .top {
+  padding-right: 108px;
+}
+.framed .top .button .icon {
+  display: none;
+}
+@media (max-width: 370px) {
+  .framed .top h1 {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 330px) {
+  .framed .top h1 {
+    display: none;
+  }
+}
+
 /* ---- Players ---- */
 
 .player {
